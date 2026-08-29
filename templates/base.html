@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Quiz Generator{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="badge">01</span>
+                <strong>AI Quiz Generator</strong>
+                <span class="sub-badge">Ollama + LangChain</span>
+            </div>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="http://localhost:5002" target="_blank">02: RAG Bot</a>
+                <a href="http://localhost:5003" target="_blank">03: IT Service Desk</a>
+                <a href="http://localhost:5004" target="_blank">04: Study Assistant</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Assignment 01 &bull; Powered by Ollama Local LLM &amp; LangChain Vector Search</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="quiz-header-bar">
+    <div>
+        <span class="badge">Assessment Mode</span>
+        <h2>Knowledge Assessment: {{ doc_name }}</h2>
+    </div>
+    <div class="header-actions">
+        <a href="/export/json" class="btn btn-secondary" download>Download JSON</a>
+        <a href="/" class="btn btn-outline">Upload New Document</a>
+    </div>
+</div>
+
+<form action="/submit-quiz" method="POST" id="quizSubmitForm">
+    <div class="quiz-container">
+        {% for q in quiz %}
+        <div class="card question-card">
+            <div class="question-header">
+                <span class="question-number">Question {{ loop.index }} of {{ quiz|length }}</span>
+                <span class="difficulty-tag {{ q.difficulty|lower }}">{{ q.difficulty }}</span>
+            </div>
+            <h3 class="question-text">{{ q.question }}</h3>
+
+            <div class="options-list">
+                {% for opt_key, opt_val in q.options.items() %}
+                <label class="option-item">
+                    <input type="radio" name="q_{{ q.id }}" value="{{ opt_key }}" required>
+                    <span class="option-radio"></span>
+                    <span class="option-badge">{{ opt_key }}</span>
+                    <span class="option-label">{{ opt_val }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="quiz-footer">
+            <button type="submit" class="btn btn-primary btn-large">Submit &amp; View Results</button>
+        </div>
+    </div>
+</form>
+{% endblock %}

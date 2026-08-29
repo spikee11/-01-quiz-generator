@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="result-hero card">
+    <div class="score-circle {% if results.score_pct >= 70 %}high{% elif results.score_pct >= 40 %}medium{% else %}low{% endif %}">
+        <span class="score-number">{{ results.score_pct }}%</span>
+        <span class="score-label">Score</span>
+    </div>
+    <div class="result-summary">
+        <h2>Assessment Report: {{ doc_name }}</h2>
+        <p class="summary-line">You answered <strong>{{ results.correct }}</strong> out of <strong>{{ results.total }}</strong> questions correctly.</p>
+        <div class="result-actions">
+            <a href="/quiz" class="btn btn-secondary">Retake Quiz</a>
+            <a href="/" class="btn btn-primary">Generate Another Quiz</a>
+            <a href="/export/json" class="btn btn-outline" download>Export Assessment JSON</a>
+        </div>
+    </div>
+</div>
+
+<div class="breakdown-section">
+    <h3>Detailed Question Breakdown &amp; Rationale</h3>
+
+    {% for item in results.details %}
+    <div class="card review-card {% if item.is_correct %}correct-card{% else %}incorrect-card{% endif %}">
+        <div class="review-header">
+            <span class="q-num">Q{{ loop.index }}</span>
+            <span class="status-pill {% if item.is_correct %}pass{% else %}fail{% endif %}">
+                {% if item.is_correct %}&#10004; Correct{% else %}&#10008; Incorrect{% endif %}
+            </span>
+        </div>
+        <h4 class="review-question">{{ item.question }}</h4>
+
+        <div class="review-options">
+            {% for opt_key, opt_val in item.options.items() %}
+            <div class="review-opt 
+                {% if opt_key == item.correct_answer %}correct-choice{% endif %}
+                {% if opt_key == item.user_choice and not item.is_correct %}user-wrong-choice{% endif %}
+            ">
+                <span class="opt-tag">{{ opt_key }}</span>
+                <span class="opt-text">{{ opt_val }}</span>
+                {% if opt_key == item.correct_answer %}
+                    <span class="opt-indicator correct">&#10004; Correct Answer</span>
+                {% elif opt_key == item.user_choice %}
+                    <span class="opt-indicator chosen">&#10008; Your Choice</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if item.explanation %}
+        <div class="explanation-box">
+            <strong>Key Concept &amp; Explanation:</strong>
+            <p>{{ item.explanation }}</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

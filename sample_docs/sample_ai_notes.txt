@@ -1,0 +1,15 @@
+# Introduction to Deep Learning and Neural Networks
+
+Deep learning is a subset of machine learning based on artificial neural networks with representation learning. The adjective "deep" in deep learning refers to the use of multiple layers in the network.
+
+## Key Architectures
+1. Feedforward Neural Networks (FNN): The simplest form of artificial neural network where information moves in only one direction—forward—from the input nodes, through the hidden nodes, and to the output nodes.
+2. Convolutional Neural Networks (CNN): Primarily used for image processing and computer vision tasks, utilizing convolution operations to extract spatial hierarchies of features.
+3. Recurrent Neural Networks (RNN) and LSTMs: Designed for sequential data such as time series and natural language, allowing previous outputs to be used as inputs while having internal memory states.
+4. Transformers: Architecture based on self-attention mechanisms, dispensing with recurrence and convolutions, forming the backbone of modern Large Language Models (LLMs) like GPT and BERT.
+
+## Training and Optimization
+- Backpropagation: An algorithm used to calculate the gradient of the loss function with respect to the weights of the network.
+- Gradient Descent: Optimization algorithm used to update weights in the opposite direction of the gradient. Common variants include Stochastic Gradient Descent (SGD) and Adam optimizer.
+- Activation Functions: Introduce non-linearity into the network. Examples include ReLU (Rectified Linear Unit), Sigmoid, and Tanh.
+- Overfitting and Regularization: Overfitting occurs when a model learns the training data too well, failing to generalize to unseen test data. Regularization techniques include Dropout, L1/L2 regularization, and Early Stopping.
